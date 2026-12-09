@@ -7,36 +7,36 @@ from datetime import date
 # Here will be a functional that creates log files about current day, so users can easily choosy any day and check what he have done
 # If task not completed -> it moves to next day
 
-user_data = {
-	"name" : "None",
-	"start_data" :  "None",
-	"folder_to_save" : "None",
-}
+def first_startup() -> dict:
+	username = input("Введи свое имя или прозвище, пожалуйста: ")
+	save_folder = input("Введи путь до папки, куда будут сохраняться твои планы: (В формате: C:\\Users\\{username}\\...) ")
+	user_data = {
+		"name" : username,
+		"folder_to_save" : save_folder
+	}
+	return user_data
+	
+def save_user_data(data) -> None:
+	with open(file_path , "w" , encoding="utf-8") as file:
+		json.dump(file_path , file , indent=2)
 
 file_path = Path("user_data.json")
 
-if not file_path.is_file():    # If we havent json -> we will create, else -> we will read data
-	with open("user_data.json" , "w" , encoding="utf-8") as file:
-		json.dump(user_data , file , indent=2)
+if not file_path.is_file():
+	user_data = first_startup()    # If we havent json -> we will create, else -> we will read data
+	save_user_data(user_data)
 else: 
 	print("We already have .json file")
-	with open("user_data.json" , "r" , encoding="utf-8") as file:
+	with open(file_path , "r" , encoding="utf-8") as file:
 		user_data = json.load(file)
 		
-is_running = 1; # - flag to control app work
+is_running = True; # - flag to control app work
 
-while is_running == 1:
-	# ---- Work with date part ---------
-	cur_date = date.today().strftime("%d/%m/%Y")
-	if user_data.get("start_data") == "None":
-		user_data["start_data"] = cur_date # change start_data to date when user has started app;
-		# Then we need to check if new date > then last date --> we rewrite and will write tasks to new file (not in last)	
-		
-		print(user_data["start_data"])
-	elif user_data.get("start_data") < cur_date:
-		user_data["start_data"] = cur_date
-		
+while is_running:	
 	# ----- Creating new-day file part ------
-	
+	with open(str(date.today().isoformat()) , 'w', encoding="utf-8") as fp:
+		pass
+	dir_list = os.listdir()
+	print(dir_list)	
 	
 		
