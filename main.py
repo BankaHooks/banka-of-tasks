@@ -15,12 +15,12 @@ def first_startup() -> dict:
 		"folder_to_save" : save_folder
 	}
 	return user_data
-	
+
+file_path = Path("user_data.json")
+
 def save_user_data(data) -> None:
 	with open(file_path , "w" , encoding="utf-8") as file:
 		json.dump(data , file , indent=2)
-
-file_path = Path("user_data.json")
 
 if not file_path.is_file():
 	user_data = first_startup()    # If we havent json -> we will create, else -> we will read data
