@@ -34,9 +34,17 @@ is_running = True; # - flag to control app work
 
 while is_running:	
 	# ----- Creating new-day file part ------
-	with open(str(date.today().isoformat()) , 'w', encoding="utf-8") as fp:
-		pass
+	cur_date = f'{date.today().isoformat()}.txt'
+	
+	if not cur_date.exists():
+		with open(cur_date , 'w', encoding="utf-8") as fp:
+			pass
+	else:
+		with open(cur_date, 'r', encoding="utf-8") as fp:
+			pass
+			
 	dir_list = os.listdir()
 	print(dir_list)	
+	
 	
 		
