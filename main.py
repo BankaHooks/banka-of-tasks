@@ -18,7 +18,7 @@ def first_startup() -> dict:
 	
 def save_user_data(data) -> None:
 	with open(file_path , "w" , encoding="utf-8") as file:
-		json.dump(file_path , file , indent=2)
+		json.dump(data , file , indent=2)
 
 file_path = Path("user_data.json")
 
@@ -32,19 +32,20 @@ else:
 		
 is_running = True; # - flag to control app work
 
-while is_running:	
-	# ----- Creating new-day file part ------
-	cur_date = f'{date.today().isoformat()}.txt'
+
+def init_day_file(user_data) -> Path:
+	today = Path(user_data["folder_to_save"]) / f'{date.today().isoformat()}.json'
 	
-	if not cur_date.exists():
-		with open(cur_date , 'w', encoding="utf-8") as fp:
-			pass
-	else:
-		with open(cur_date, 'r', encoding="utf-8") as fp:
-			pass
-			
-	dir_list = os.listdir()
-	print(dir_list)	
+	if not today.exists():
+		with open(today , 'w', encoding="utf-8") as fp:
+			json.dump([] , fp)
+	
+	return today
+
+today_file = init_day_file(user_data)
+
+while is_running:	
+	pass
 	
 	
 		
