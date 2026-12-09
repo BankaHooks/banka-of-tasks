@@ -1,11 +1,7 @@
-import os
 from pathlib import Path
 import json
 from datetime import date
-# import shutil <- I'm not sure about necessary of this module
 
-# Here will be a functional that creates log files about current day, so users can easily choosy any day and check what he have done
-# If task not completed -> it moves to next day
 
 def first_startup() -> dict:
 	username = input("Введи свое имя или прозвище, пожалуйста: ")
