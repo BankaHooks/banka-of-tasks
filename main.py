@@ -34,14 +34,27 @@ def init_day_file(user_data) -> Path:
 	
 	if not today.exists():
 		with open(today , 'w', encoding="utf-8") as fp:
-			json.dump([] , fp)
+			save_tasks([] , today)
 	
 	return today
 
 today_file = init_day_file(user_data)
 
+def save_tasks(tasks , day_file) -> None:
+	with open (day_file , 'w' , encoding="utf-8") as file:
+		json.dump(tasks , file)
+	
+def add_task(tasks , text) -> list:
+	new_task = {'task' : text , 'status' : False}
+	tasks.append(new_task)
+	return tasks
+
+def load_tasks(day_file) -> list:
+	with open(day_file , 'r' , encoding="utf-8") as file:
+		tasks = json.load(file)
+	return tasks
+	
+tasks = load_tasks(today_file)
+	
 while is_running:	
 	pass
-	
-	
-		
