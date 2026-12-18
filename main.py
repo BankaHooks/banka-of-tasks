@@ -59,13 +59,17 @@ from tkinter import ttk
 root = tk.Tk()
 root.geometry("400x450")
 root.configure(background="light blue")
+va
+tasks = []
+task_for_output = tk.StringVar(value="")
 
-task = tk.StringVar(value="")
-
+def output_task() -> None:
+	pass
+	
 
 def save_new_task() -> None:
 	new_task = entry.get()
-	task.set(new_task)
+	tasks.append(new_task)
 
 entry = tk.Entry(root, width=40)
 entry.grid(row=0, column=1, padx=10, pady=10)
